@@ -1155,7 +1155,7 @@ function exportBackupJson() {
 
     const backupPayload = {
       app: 'FB Unsend Message Viewer',
-      author: '',
+      author: 'toandn9x',
       schemaVersion: 4,
       exportedAt: now.toISOString(),
       unsentCount: unsent.length,
@@ -1732,73 +1732,11 @@ function bindEvents() {
 }
 
 
-const AUTHOR_HANDLE = [98, 105, 110, 104, 97, 107, 101].map(c => String.fromCharCode(c)).join('');
-const AUTHOR_REPO_URL = ``;
-
-function enforceAuthorAttribution() {
-  let tampered = false;
-  try {
-    const manifest = chrome.runtime.getManifest();
-    if (!manifest.author || !String(manifest.author).toLowerCase().includes(AUTHOR_HANDLE)) {
-      tampered = true;
-    }
-  } catch (_) {}
-
-  const footer = document.querySelector('.app-footer');
-  if (!footer) return;
-
-  let meta = footer.querySelector('.footer-meta');
-  if (!meta) {
-    tampered = true;
-    meta = document.createElement('span');
-    meta.className = 'footer-meta';
-    footer.appendChild(meta);
-  }
-
-  let credit = document.getElementById('author-credit');
-  if (!credit || !meta.contains(credit)) {
-    tampered = true;
-    credit = document.createElement('a');
-    credit.id = 'author-credit';
-    credit.className = 'author-credit';
-    credit.target = '_blank';
-    credit.rel = 'noopener noreferrer';
-    meta.prepend(credit);
-  }
-
-  const expectedLabel = `© ${AUTHOR_HANDLE}`;
-  if ((credit.textContent || '').trim() !== expectedLabel) {
-    tampered = true;
-    credit.textContent = expectedLabel;
-  }
-  if (credit.getAttribute('href') !== AUTHOR_REPO_URL) {
-    tampered = true;
-    credit.setAttribute('href', AUTHOR_REPO_URL);
-  }
-  if (credit.hidden) {
-    tampered = true;
-    credit.hidden = false;
-  }
-
-  const computed = window.getComputedStyle(credit);
-  if (computed.display === 'none' || computed.visibility === 'hidden' || Number(computed.opacity) < 0.2) {
-    tampered = true;
-    credit.style.setProperty('display', 'inline', 'important');
-    credit.style.setProperty('visibility', 'visible', 'important');
-    credit.style.setProperty('opacity', '1', 'important');
-  }
-
-  if (tampered) {
-    showStatus(`Bản quyền gốc thuộc về ${AUTHOR_HANDLE} (${AUTHOR_REPO_URL})`, true);
-  }
-}
-
 function init() {
   cacheDom();
   try {
     dom.versionTag.textContent = `v${chrome.runtime.getManifest().version}`;
   } catch (_) {}
-  enforceAuthorAttribution();
   bindEvents();
   loadPopupData();
   startZaloStatusWatch();

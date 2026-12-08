@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FB Unsend Message Viewer",
   "version": "1.2.4",
-  "author": "",
+  "author": "toandn9x",
   "homepage_url": "https://github.com/toandn9x/unsend-message",
   "description": "Ghi nhận ngầm và khôi phục tin nhắn bị gỡ trên Facebook và Zalo Web ngay cả khi chuyển sang tab khác.",
   "icons": {
