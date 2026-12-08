@@ -1,0 +1,25 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Design drafts & temporary debug logs
+logo-options/
+fb-unsend-debug-*.json
+zalo-recall-debug-*.json
+
+# Backup xuất từ popup: chứa TOÀN BỘ nội dung tin nhắn + tên người gửi
+fb-unsend-backup-*.json
+
+# Release packages
+*.zip
+
+# Đóng gói extension (chrome://extensions → Pack): .pem là khóa bí mật ký extension
+*.crx
+*.pem
+
+# Cấu hình máy cá nhân
+.env
+.env.*
+.vscode/
+.claude/settings.local.json

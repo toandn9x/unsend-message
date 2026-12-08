@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "FB Unsend Message Viewer",
+  "version": "1.2.4",
+  "author": "",
+  "homepage_url": "",
+  "description": "Ghi nhận ngầm và khôi phục tin nhắn bị gỡ trên Facebook và Zalo Web ngay cả khi chuyển sang tab khác.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://chat.zalo.me/*",
+    "*://*.zdn.vn/*",
+    "*://*.zadn.vn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Xem lịch sử tin nhắn bị gỡ",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "js": [
+        "injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://chat.zalo.me/*"
+      ],
+      "js": [
+        "zalo/injected-zalo.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://chat.zalo.me/*"
+      ],
+      "js": [
+        "zalo/content-zalo.js"
+      ],
+      "css": [
+        "styles.css",
+        "zalo/styles-zalo.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
